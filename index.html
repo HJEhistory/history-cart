@@ -1,342 +1,914 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>은산 역사 레이서</title>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>우리들의 선거 포스터 만들기</title>
 <style>
-:root{--bg:#0d1b2a;--panel:#102235ee;--fg:#f6f8fb;--acc:#ffb703;--hot:#fb5607;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--panel:#102235ee;--fg:#f6f8fb}}
-:root[data-theme="dark"]{--bg:#0d1b2a;--panel:#102235ee;--fg:#f6f8fb}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#c{position:fixed;inset:0;width:100%;height:100%}
-.h{position:fixed;pointer-events:none;font-weight:900;text-shadow:0 2px 6px #000b}
-#rank{left:14px;top:calc(env(safe-area-inset-top,0px) + 8px);font-size:44px;color:var(--acc)}
-#lap{left:16px;top:calc(env(safe-area-inset-top,0px) + 62px);font-size:18px}
-#item{left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);font-size:40px;width:64px;height:64px;border-radius:14px;background:#0008;text-align:center;line-height:64px}
-#spd{left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);font-size:22px}
-#gw{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);width:150px;height:10px;transform:translateX(-50%);background:#0007;border-radius:6px;overflow:hidden;opacity:0}
-#g{height:100%;width:0;background:#4aa8ff}
-#cr{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 132px);text-align:center;font-size:15px;color:#e6c8ff}
-#msg{left:0;right:0;top:32%;text-align:center;font-size:80px;color:var(--acc)}
-#mm{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);width:120px;height:120px;background:#0007;border-radius:12px;pointer-events:none}
-.tb{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(84px,22vw);height:min(84px,22vw);border-radius:50%;border:3px solid #fff8;background:#0a1624aa;color:#fff;font-size:15px;font-weight:800;display:none}
-.tb.t{display:block}
-#bl{left:12px}#br{right:12px}#bd{left:calc(50% - min(84px,22vw) - 4px);background:#fb560988}#bi{left:calc(50% + 4px);background:#ffb70388}
-.p{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0d1b2acc}
-.p>div{background:var(--panel);border:2px solid #fff3;border-radius:18px;padding:22px;width:min(92vw,400px);max-height:92vh;overflow:auto;text-align:center}
-h1{margin:0 0 4px;font-size:30px;color:var(--acc)}
-p{margin:6px 0;font-size:13px;opacity:.85;line-height:1.5}
-input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:2px solid #fff3;background:#0007;color:#fff;font-size:16px;margin:8px 0;text-align:center}
-.k{display:flex;gap:8px;margin:8px 0}
-.k button{flex:1;padding:10px 4px;border-radius:12px;border:2px solid #fff3;background:#0006;color:#fff;font-size:13px;line-height:1.4}
-.k button.s{border-color:var(--acc);background:#ffb70333}
-.bp{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px}
-#bbox{width:130px;height:130px;border:2px solid var(--acc);border-radius:14px;background:radial-gradient(circle at 50% 40%,#2f5078,#10202f);overflow:hidden}
-#bcv{width:100%;height:100%;display:block}
-.ar{width:46px;height:46px;padding:0;border:0;border-radius:12px;background:#0006;display:flex;align-items:center;justify-content:center}
-.ar i{width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-right:16px solid #fff;margin-right:3px}
-.ar.r i{border-right:0;border-left:16px solid #fff;margin:0 0 0 3px}
-#bdd{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
-#bdd b{width:8px;height:8px;border-radius:50%;background:#fff4}
-#bdd b.s{background:var(--acc)}
-.go{width:100%;padding:14px;border:0;border-radius:14px;background:var(--hot);color:#fff;font-size:18px;font-weight:900;margin-top:8px}
-#end{display:none}
-</style></head><body>
-<canvas id="c"></canvas>
-<div class="h" id="rank"></div><div class="h" id="lap"></div><div class="h" id="item"></div><div class="h" id="spd"></div><div class="h" id="cr"></div>
-<div id="gw"><div id="g"></div></div><div class="h" id="msg"></div><canvas id="mm" width="120" height="120"></canvas>
-<button class="tb" id="bl" data-k="bl">◀</button><button class="tb" id="br" data-k="br">▶</button>
-<button class="tb" id="bd" data-k="bd">드리프트</button><button class="tb" id="bi" data-k="use">아이템</button>
-<div class="p" id="menu"><div>
-<h1>은산 역사 레이서</h1>
-<p>3바퀴 · 최대 24명 실시간 레이스<br>2바퀴는 랜덤 퀴즈(지름길 상자는 2바퀴부터), 3바퀴부터는 트랙 밖으로 못 나가고 상자가 길을 꽉 막아요!<br>퀴즈 정답 -0.3초 / 오답 +0.3초 (최종 기록에 반영)<br>갈림길: 🟣 짧은 길(퀴즈 상자 많음·언덕) / 🟢 긴 길</p>
-<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0"><span style="font-size:20px;font-weight:900">📍 <span id="nm"></span></span><button class="ar" id="nmr" aria-label="이름 다시 뽑기" style="width:40px;height:40px;font-size:20px">🎲</button></div>
-<div class="k" id="kts"></div>
-<p id="kd"></p><div class="bp"><button class="ar" id="bdL" aria-label="이전 외형"><i></i></button><div id="bbox"><canvas id="bcv"></canvas></div><button class="ar r" id="bdR" aria-label="다음 외형"><i></i></button></div><div id="bdd"></div><div class="k" id="cls"></div><p id="jm"></p>
-<button class="go" id="st">참가하기</button>
-<p>키보드: 방향키/WASD 이동, Space 드리프트, E 아이템<br>모바일: 자동 가속, 화면 버튼으로 조작</p>
-</div></div>
-<div class="h" id="wn" style="left:0;right:0;top:22%;text-align:center;font-size:30px;color:#ff4d4d;display:none">⚠️ 역주행 금지! 방향을 바꿔 주세요</div>
-<div id="sb" style="display:none;position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);justify-content:center;align-items:center;gap:8px;z-index:5">
-<button class="go" id="sbp" style="width:auto;padding:10px 16px;margin:0;background:#456">◀</button><b id="sbn" style="background:#000a;padding:11px 16px;border-radius:12px"></b><button class="go" id="sbx" style="width:auto;padding:10px 16px;margin:0;background:#456">▶</button><button class="go" id="sbu" style="width:auto;padding:10px 16px;margin:0">전체 보기</button></div>
-<div id="qz" style="display:none;position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:min(92vw,420px);z-index:4;background:var(--panel);border:2px solid var(--acc);border-radius:16px;padding:14px;text-align:center;box-sizing:border-box">
-<div style="height:6px;background:#0007;border-radius:4px;overflow:hidden;margin-bottom:8px"><div id="qt" style="height:100%;background:var(--acc);width:100%"></div></div>
-<div id="qq" style="font-weight:800;font-size:16px;line-height:1.4;margin-bottom:8px"></div><div id="qa" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><div id="qr" style="margin-top:8px;font-weight:800;font-size:15px"></div></div>
-<div class="p" id="wait" style="display:none"><div><h1>대기실</h1><p id="wl"></p></div></div>
-<div class="p" id="adm" style="display:none"><div style="width:min(96vw,900px);display:flex;flex-direction:column;gap:8px"><h1>관리자</h1><p id="as"></p>
-<div><button class="go" id="a1" style="width:auto;padding:10px 20px;margin:0 6px 0 0">레이스 시작</button><button class="go" id="a2" style="width:auto;padding:10px 20px;margin:0;background:#456">대기실로 초기화</button></div>
-<canvas id="am" width="600" height="420" style="width:100%;max-height:48vh;background:#0006;border-radius:12px"></canvas><div id="ar" style="text-align:left;font-size:14px;line-height:1.6"></div></div></div>
-<div class="p" id="end"><div><h1 id="er"></h1><div id="et" style="margin:8px 0;font-size:14px"></div><button class="go" id="re">닫기</button></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-const $=id=>document.getElementById(id),TOUCH='ontouchstart' in window||navigator.maxTouchPoints>0;
-const ren=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fd3ff);scene.fog=new THREE.Fog(0x8fd3ff,90,460);
-const cam=new THREE.PerspectiveCamera(70,1,.5,800);
-scene.add(new THREE.HemisphereLight(0xffffff,0x557744,.95));const sun=new THREE.DirectionalLight(0xffffff,.7);sun.position.set(50,100,30);scene.add(sun);
-function rs(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
-if(TOUCH)document.querySelectorAll('.tb').forEach(b=>b.classList.add('t'));
-// ---- track
-const N=500,W=22;
-const P=[[0,0],[60,-10],[110,30],[120,90],[80,130],[20,110],[-10,150],[-70,160],[-110,110],[-90,50],[-120,0],[-80,-50],[-30,-40]].map(p=>new THREE.Vector3(p[0]*2.2,0,p[1]*2.2));
-const S=new THREE.CatmullRomCurve3(P,true).getSpacedPoints(N);S.pop();
-const T=S.map((p,i)=>{const q=S[(i+1)%N];return new THREE.Vector3(q.x-p.x,0,q.z-p.z).normalize()});
-const L=T.map(t=>new THREE.Vector3(t.z,0,-t.x));
-// ---- hills on the main loop (the long course is flat between FA and FZ)
-const bump=(i,c,w,h)=>{const d=Math.abs(i-c),e=Math.min(d,N-d);return e<w?h*.5*(1+Math.cos(Math.PI*e/w)):0};
-const HZ=S.map((_,i)=>bump(i,280,34,14)+bump(i,390,26,10));
-// ---- fork: long course = original loop FA..FZ, short course = bezier shortcut SS (with its own small hill)
-const nIdx=q=>{let b=0,bd=1e9;S.forEach((p,i)=>{const d=(p.x-q.x)**2+(p.z-q.z)**2;if(d<bd){bd=d;b=i}});return b};
-const FA=nIdx(P[1]),FZ=nIdx(P[5]),FD=S[FA].distanceTo(S[FZ]);
-const bez=new THREE.CubicBezierCurve3(S[FA].clone(),S[FA].clone().addScaledVector(T[FA],FD*.25),S[FZ].clone().addScaledVector(T[FZ],-FD*.25),S[FZ].clone());
-const BL=bez.getLength(),SM=Math.max(40,Math.round(BL/3.4)),SS=bez.getSpacedPoints(SM);
-const ST=SS.map((p,j)=>{const a=j<SM?p:SS[j-1],b=j<SM?SS[j+1]:p;return new THREE.Vector3(b.x-a.x,0,b.z-a.z).normalize()});
-const SL=ST.map(t=>new THREE.Vector3(t.z,0,-t.x));
-const SH=SS.map((_,j)=>7*.5*(1-Math.cos(2*Math.PI*j/SM)));
-const DS=S[0].distanceTo(S[1]),DSS=BL/SM;
-// ---- road meshes (ribbons following the height profile)
-function rib(n,closed,fn,mat){const pos=[],cl=[],ix=[];
-for(let i=0;i<=n;i++){const r=fn(closed?i%n:i);pos.push(...r[0],...r[1]);cl.push(...r[2],...r[2]);if(i<n){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.setIndex(ix);g.computeVertexNormals();
-scene.add(new THREE.Mesh(g,mat))}
-const mat0=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),mat1=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-const road=(Sa,La,Ha,n,closed,w,yo,col,mat)=>rib(n,closed,k=>{const p=Sa[k],l=La[k],h=Ha[k]+yo;return[[p.x+l.x*w,h,p.z+l.z*w],[p.x-l.x*w,h,p.z-l.z*w],col(k)]},mat);
-const skirt=(Sa,La,Ha,n,closed,sd,mat)=>rib(n,closed,k=>{const p=Sa[k],l=La[k],h=Ha[k],e=W/2+2.5,x=h*2+3;return[[p.x+l.x*e*sd,h+.01,p.z+l.z*e*sd],[p.x+l.x*(e+x)*sd,-.03,p.z+l.z*(e+x)*sd],[.3,.69,.31]]},mat);
-road(S,L,HZ,N,true,W/2+2.5,.02,i=>Math.floor(i/4)%2?[.9,.15,.15]:[.95,.95,.95],mat0);
-road(S,L,HZ,N,true,W/2,.06,i=>i<3||i>N-2?[1,1,1]:Math.floor(i/40)%2?[.3,.31,.34]:[.34,.35,.38],mat0);
-skirt(S,L,HZ,N,true,1,mat0);skirt(S,L,HZ,N,true,-1,mat0);
-road(SS,SL,SH,SM,false,W/2+2.5,.04,j=>Math.floor(j/4)%2?[.62,.3,1]:[.95,.95,.95],mat1);
-road(SS,SL,SH,SM,false,W/2,.09,j=>Math.floor(j/20)%2?[.3,.31,.34]:[.34,.35,.38],mat1);
-skirt(SS,SL,SH,SM,false,1,mat0);skirt(SS,SL,SH,SM,false,-1,mat0);
-// ---- ground height under a car / object: nearest road point (main loop or short course) + slope skirt
-const gy=(h,l)=>{const e=W/2+2.5;return l<=e?h:Math.max(0,h*(1-(l-e)/(h*2+3)))};
-function nearest(x,z,idx,hd){let bd=1e9,bk=0,br=0;const full=idx<0;
-for(let j=full?0:-20,e=full?N-1:20;j<=e;j++){const k=full?j:(idx+j+N)%N,dx=x-S[k].x,dz=z-S[k].z,d=dx*dx+dz*dz;if(d<bd){bd=d;bk=k}}
-if(full||(idx>=FA-25&&idx<=FZ+25))for(let j=0;j<=SM;j++){const dx=x-SS[j].x,dz=z-SS[j].z,d=dx*dx+dz*dz;if(d<bd){bd=d;bk=j;br=1}}
-const Pa=br?SS:S,Ta=br?ST:T,Ha=br?SH:HZ,p=Pa[bk],t=Ta[bk],k2=br?Math.min(SM,bk+1):(bk+1)%N,k1=br?Math.max(0,bk-1):(bk-1+N)%N,ds=br?DSS:DS;
-const u=Math.max(-1,Math.min(1,((x-p.x)*t.x+(z-p.z)*t.z)/ds)),kk=u>=0?k2:k1,h=Ha[bk]+Math.abs(u)*(Ha[kk]-Ha[bk]),dh=(Ha[k2]-Ha[k1])/((br?k2-k1:2)*ds);
-return{mi:br?Math.round(FA+(FZ-FA)*bk/SM):bk,br,d:bd,lat:Math.sqrt(bd),px:p.x,pz:p.z,tx:t.x,tz:t.z,h,sl:dh*(Math.sin(hd||0)*t.x+Math.cos(hd||0)*t.z)}}
-const gAt=(x,z,i)=>{const q=nearest(x,z,i,0);return gy(q.h,q.lat)};
-// ---- scenery: ground, decorative mounds, trees
-const gr=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x4caf50}));gr.position.y=-.05;scene.add(gr);
-const nearTr=(x,z,r)=>{for(let i=0;i<N;i+=3){const dx=x-S[i].x,dz=z-S[i].z,q=r+HZ[i]*2;if(dx*dx+dz*dz<q*q)return 1}
-for(let j=0;j<=SM;j+=2){const dx=x-SS[j].x,dz=z-SS[j].z,q=r+SH[j]*2;if(dx*dx+dz*dz<q*q)return 1}return 0};
-const mnd=[],mmat=new THREE.MeshLambertMaterial({color:0x3f9c44});
-for(let n=0;n<80&&mnd.length<7;n++){const x=(Math.random()-.5)*1000,z=-300+Math.random()*800,r=26+Math.random()*24;if(nearTr(x,z,r+50)||mnd.some(m=>Math.hypot(m.x-x,m.z-z)<m.r+r+10))continue;
-const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,10),mmat);m.scale.y=.36;m.position.set(x,-.05,z);scene.add(m);mnd.push({x,z,r})}
-const tm=new THREE.MeshLambertMaterial({color:0x6b4423}),lm=new THREE.MeshLambertMaterial({color:0x2e8b3d});
-for(let n=0;n<170;n++){const x=(Math.random()-.5)*950,z=-260+Math.random()*720;if(nearTr(x,z,W/2+14)||mnd.some(m=>Math.hypot(m.x-x,m.z-z)<m.r+4))continue;
-const t=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,4,6),tm),b=new THREE.Mesh(new THREE.ConeGeometry(4,10,7),lm);a.position.y=2;b.position.y=8;t.add(a,b);t.position.set(x,0,z);scene.add(t)}
-// minimap base
-const mb=document.createElement('canvas');mb.width=mb.height=120;const mc=mb.getContext('2d');
-let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;S.forEach(p=>{x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)});
-const ms=100/Math.max(x1-x0,z1-z0),mp=(x,z)=>[10+(x-x0)*ms,110-(z-z0)*ms];
-mc.strokeStyle='#fff9';mc.lineWidth=5;mc.beginPath();S.forEach((p,i)=>{const q=mp(p.x,p.z);i?mc.lineTo(q[0],q[1]):mc.moveTo(q[0],q[1])});mc.closePath();mc.stroke();
-mc.strokeStyle='#b04dffdd';mc.lineWidth=4;mc.beginPath();SS.forEach((p,i)=>{const q=mp(p.x,p.z);i?mc.lineTo(q[0],q[1]):mc.moveTo(q[0],q[1])});mc.stroke();
-const mx=$('mm').getContext('2d');
-// ---- cars & items
-function mk(col){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(2.2,.8,3.6),new THREE.MeshLambertMaterial({color:col}));b.position.y=.8;
-const c=new THREE.Mesh(new THREE.BoxGeometry(1.3,.7,1.4),new THREE.MeshLambertMaterial({color:0xffffff}));c.position.set(0,1.5,-.3);
-const wm=new THREE.MeshLambertMaterial({color:0x111111});g.add(b,c);
-[[-1.2,1.3],[1.2,1.3],[-1.2,-1.3],[1.2,-1.3]].forEach(a=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.5,10),wm);w.rotation.z=Math.PI/2;w.position.set(a[0],.55,a[1]);g.add(w)});
-const sp=new THREE.Mesh(new THREE.SphereGeometry(.7,8,8),new THREE.MeshBasicMaterial({color:0x44aaff}));sp.position.set(0,.5,-2.4);sp.visible=false;g.add(sp);g.userData.sp=sp;g.rotation.order='YXZ';return g}
-const KT=[{n:'밸런스',d:'최고속 보통 · 가속 보통',v:44,a:24,t:1.9,c:0xe53935},{n:'가속형',d:'출발과 부스트 후 빠르게 회복',v:40,a:36,t:2.1,c:0x1e88e5},{n:'최고속형',d:'직선에서 가장 빠름 · 가속 느림',v:48,a:17,t:1.65,c:0x43a047}];
-let sel=0;const kb=$('kts');
-KT.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k.n;b.onclick=()=>{sel=i;rf()};kb.appendChild(b)});
-function rf(){[...kb.children].forEach((b,i)=>b.classList.toggle('s',i==sel));$('kd').textContent=KT[sel].d;if(window.PVOK)upPv()}rf();
-const bm=new THREE.MeshLambertMaterial({color:0xffc400,emissive:0x553300}),bm2=new THREE.MeshLambertMaterial({color:0xb04dff,emissive:0x40106a}),bg=new THREE.BoxGeometry(2,2,2),boxes=[];
-let wallOn=false,shOn=false,curLap=-9;
-const bv=b=>b.t<=0&&(!b.ex||wallOn)&&(!b.sh||shOn);
-// one row = 5 boxes (-10..10, 5 apart): 3 in the middle normally, all 5 form a solid wall across the road in lap 3
-const addRow=(Sa,La,Ha,Ta,k,mat,sh)=>{const row=[],th=Math.atan2(Ta[k].x,Ta[k].z);for(let q=-2;q<=2;q++){const o=q*5,m=new THREE.Mesh(bg,mat);m.position.set(Sa[k].x+La[k].x*o,gy(Ha[k],Math.abs(o))+1.6,Sa[k].z+La[k].z*o);m.visible=Math.abs(q)<=1&&!sh;scene.add(m);const b={m,t:0,ex:Math.abs(q)>1,sh,row,th};row.push(b);boxes.push(b)}};
-for(let i=40;i<N;i+=50)if(!((i>=FA-10&&i<=FA+25)||(i>=FZ-25&&i<=FZ+10)))addRow(S,L,HZ,T,i,bm,false);
-for(let j=24;j<=SM-24;j+=6)addRow(SS,SL,SH,ST,j,bm2,true);
-const bnm=new THREE.MeshLambertMaterial({color:0xffe14d});let cars=[],me,bans=[],fin=[],state='menu',cd=0,t0=0,ca=0;
-const FB={apiKey:"AIzaSyCkzXQvtm-pCnE4lhsAsiuhUt4mpewtUbY",authDomain:"h-history-h.firebaseapp.com",databaseURL:"https://h-history-h-default-rtdb.europe-west1.firebasedatabase.app",projectId:"h-history-h"};
-const ADMIN=location.hash=='#admin',PIN='1234',MAXP=24,COLS=[0xe53935,0x1e88e5,0x43a047,0xfdd835,0x8e24aa,0xfb8c00,0x00acc1,0xec407a];
-if(ADMIN&&prompt('관리자 PIN')!==PIN){document.body.innerHTML='';throw 0}
-let FX,rks=[],colSel=0,bdSel=0,uid=null,sOff=0,room={phase:'lobby'},pls={},RM,PL,BN,dirty=0,lw=0,pv=null,doneShown=0;
-const sNow=()=>Date.now()+sOff,hex=c=>'#'+c.toString(16).padStart(6,'0');
-const BDS=['기본','SUV','스포츠','버기','로켓'];
-function mk2(st,col,bs){bs=bs==null?st:bs;const g=mk(col),b=g.children[0],c=g.children[1],wh=g.children.slice(2,6),dk=new THREE.MeshLambertMaterial({color:0x333333});
-if(bs==2){b.scale.set(1.15,.7,1.25);c.scale.set(.8,.8,.9);c.position.y=1.3;const w=new THREE.Mesh(new THREE.BoxGeometry(2.6,.15,.6),b.material);w.position.set(0,1.7,-1.9);g.add(w)}
-if(bs==1){b.scale.set(1,1.5,.95);b.position.y=1.1;c.scale.set(1.15,1.4,1.2);c.position.y=2.2;wh.forEach(w=>{w.scale.set(1.3,1.3,1.3);w.position.y=.7})}
-if(bs==3){b.scale.set(.85,.55,1.1);b.position.y=.7;c.visible=false;wh.forEach((w,i)=>{const r=i>=2?1.6:.85;w.scale.set(r,r,r);w.position.y=.55*r});
-[-.75,.75].forEach(x=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.12,1.2,.12),dk);l.position.set(x,1.35,-.5);g.add(l)});const tb=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.12),dk);tb.position.set(0,1.95,-.5);g.add(tb)}
-if(bs==4){b.scale.set(.85,.9,1.3);c.scale.set(.8,.8,1.3);c.position.set(0,1.4,.2);const nc=new THREE.Mesh(new THREE.ConeGeometry(.8,1.8,10),b.material);nc.rotation.x=Math.PI/2;nc.position.set(0,.85,3.2);g.add(nc);
-const f1=new THREE.Mesh(new THREE.BoxGeometry(.15,.9,1),b.material);f1.position.set(0,1.5,-1.9);const f2=new THREE.Mesh(new THREE.BoxGeometry(2.5,.1,.6),b.material);f2.position.set(0,1,-2);g.add(f1,f2)}
-const sm=new THREE.Mesh(new THREE.SphereGeometry(3,12,12),new THREE.MeshBasicMaterial({color:0x66ddff,transparent:true,opacity:.3}));sm.position.y=1.2;sm.visible=false;g.add(sm);g.userData.shm=sm;return g}
-function upPv(){if(pv)scene.remove(pv);pv=mk2(sel,COLS[colSel],bdSel);pv.position.set(0,0,-700);scene.add(pv);upThumb()}
-const tr=new THREE.WebGLRenderer({canvas:$('bcv'),antialias:true,alpha:true});tr.setPixelRatio(Math.min(devicePixelRatio,2));tr.setSize(130,130,false);
-const ts=new THREE.Scene(),tc=new THREE.PerspectiveCamera(36,1,.1,60),tpiv=new THREE.Group();
-ts.add(new THREE.HemisphereLight(0xffffff,0x556677,.95));const tdl=new THREE.DirectionalLight(0xffffff,.8);tdl.position.set(5,9,7);ts.add(tdl,tpiv);tc.position.set(8,5.2,8.8);tc.lookAt(0,1.1,0);
-let tcar=null;
-function upThumb(){if(tcar)tpiv.remove(tcar);tcar=mk2(sel,COLS[colSel],bdSel);tcar.position.z=-.5;tpiv.add(tcar);tr.render(ts,tc)}
-COLS.forEach((c,i)=>{const b=document.createElement('button');b.style.cssText='background:'+hex(c)+';height:34px;padding:0';b.onclick=()=>{colSel=i;rc();upPv()};$('cls').appendChild(b)});
-BDS.forEach(()=>$('bdd').appendChild(document.createElement('b')));
-const rbd=()=>[...$('bdd').children].forEach((b,i)=>b.classList.toggle('s',i==bdSel));rbd();
-$('bdL').onclick=()=>{bdSel=(bdSel+BDS.length-1)%BDS.length;rbd();upPv()};$('bdR').onclick=()=>{bdSel=(bdSel+1)%BDS.length;rbd();upPv()};
-const rc=()=>[...$('cls').children].forEach((b,i)=>b.classList.toggle('s',i==colSel));rc();window.PVOK=1;upPv();
-function slotPos(c,k){const i=N-6-(k>>1)*6,o=k%2?4:-4;c.x=S[i].x+L[i].x*o;c.z=S[i].z+L[i].z*o;c.h=c.a=Math.atan2(T[i].x,T[i].z);c.idx=i;c.tot=i-N;c.v=0}
-const slotOf=id=>Math.max(0,Object.keys(pls).sort((a,b)=>pls[a].j-pls[b].j).indexOf(id));
-function mkCar(id,p){const c={id,remote:id!=uid,ai:false,kt:KT[p.st],name:p.name,m:mk2(p.st,COLS[p.col],p.bs),x:0,z:0,h:0,a:0,v:0,idx:0,tot:-N,boost:0,spin:0,sa:0,dr:0,ch:0,item:null,off:(Math.random()-.5)*10,sh:0,qc:0,rw:0,sk:1,wait:0,fin:false,dist:0,pos:1,y:0,sl:0,pt:0,adj:0,bx:null,bq:0,br:0,tx:0,tz:0,th:0};
-slotPos(c,slotOf(id));c.tx=c.x;c.tz=c.z;c.th=c.h;scene.add(c.m);cars.push(c);if(!c.remote)me=c;return c}
-function sync(){for(let i=cars.length-1;i>=0;i--)if(!pls[cars[i].id]){scene.remove(cars[i].m);if(cars[i]===me)me=null;cars.splice(i,1)}
-for(const id in pls){const p=pls[id];let c=cars.find(q=>q.id==id);if(!c)c=mkCar(id,p);if(c.remote){c.tx=p.x;c.tz=p.z;c.th=p.h;c.v=p.v;c.tot=p.tot;c.fin=!!p.fin;c.ft=p.ft;c.dr=p.dr||0;c.qc=p.q||0;c.ch=p.ch||0;c.boost=p.b?1:0;c.sh=p.s?1:0;c.name=p.name}}}
-function mkBan(k,v){const m=new THREE.Mesh(new THREE.SphereGeometry(1,8,8),bnm);m.scale.y=.6;m.position.set(v.x,gAt(v.x,v.z,-1)+.6,v.z);scene.add(m);bans.push({m,x:v.x,z:v.z,own:null,age:2,k})}
-function onPhase(){dirty=1;if(ADMIN||!uid)return;
-if(room.phase=='lobby'){doneShown=0;state='wait';$('wait').style.display='flex';$('end').style.display='none';$('wn').style.display='none';qz=null;$('qz').style.display='none';$('msg').textContent='';bans.forEach(b=>scene.remove(b.m));bans=[];rks.forEach(r=>scene.remove(r.m));rks=[];boxes.forEach(b=>{b.t=0;b.m.visible=bv(b)});
-if(me){slotPos(me,slotOf(uid));Object.assign(me,{rw:0,fin:false,ai:false,item:null,boost:0,spin:0,dr:0,ch:0,qc:0,adj:0,y:0,sl:0,pt:0,bx:null});PL.child(uid).update({x:me.x,z:me.z,h:me.h,v:0,tot:me.tot,fin:0,ft:0,dr:0,q:0,ch:0,b:0})}}
-else if(room.phase=='count'){state='count';$('wait').style.display='none';if(me)slotPos(me,slotOf(uid))}}
-function drawAdmin(){const cv=$('am'),g=cv.getContext('2d'),sc=Math.min((cv.width-60)/(x1-x0),(cv.height-60)/(z1-z0)),q=(x,z)=>[30+(x-x0)*sc,cv.height-30-(z-z0)*sc];
-g.clearRect(0,0,cv.width,cv.height);g.strokeStyle='#fff5';g.lineWidth=14;g.lineJoin='round';g.beginPath();S.forEach((p,i)=>{const a=q(p.x,p.z);i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1])});g.closePath();g.stroke();
-g.strokeStyle='#b04dff99';g.lineWidth=14;g.beginPath();SS.forEach((p,i)=>{const a=q(p.x,p.z);i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1])});g.stroke();
-const f=q(S[0].x,S[0].z);g.fillStyle='#fff';g.fillRect(f[0]-12,f[1]-2,24,4);
-const e=Object.entries(pls).map(x=>({...x[1],id:x[0]}));dots=[];e.forEach(p=>{dots.push({id:p.id,a:q(p.x,p.z)});const a=q(p.x,p.z);g.fillStyle=hex(COLS[p.col]);g.beginPath();g.arc(a[0],a[1],8,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.fillStyle='#fff';g.font='13px sans-serif';g.fillText(p.name,a[0]+11,a[1]-9)});
-const o=e.slice().sort((x,y)=>(y.fin?1e9-y.ft:y.tot)-(x.fin?1e9-x.ft:x.tot));
-$('ar').innerHTML=o.map((p,i)=>'<div data-id="'+p.id+'" style="cursor:pointer;padding:3px 0;border-bottom:1px solid #fff2">'+(i+1)+'위 '+p.name+' · '+(p.fin?'완주 '+(p.ft/1000).toFixed(1)+'초':p.tot<0?'출발 대기':Math.min(3,Math.floor(p.tot/N)+1)+'/3바퀴 '+Math.round(p.tot%N/N*100)+'%')+' ▶ 시점 보기</div>').join('')}
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-function rend(){const e=Object.entries(pls),a=e.filter(x=>x[1].fin).sort((x,y)=>x[1].ft-y[1].ft),r=e.filter(x=>!x[1].fin).sort((x,y)=>y[1].tot-x[1].tot),k=a.findIndex(x=>x[0]==uid),all=!r.length&&a.length>0,md=['🥇','🥈','🥉'];
-$('er').textContent=all?'🏁 최종 순위':k<0?'🏁 완주!':k==0?'🏆 1위!':'🏁 '+(k+1)+'위';
-const td='padding:6px 4px;border-bottom:1px solid #fff2',hl=x=>x[0]==uid?' style="background:#ffb70333;font-weight:900"':'';
-const rows=a.map((x,i)=>'<tr'+hl(x)+'><td style="'+td+';width:15%">'+(md[i]||(i+1))+'</td><td style="'+td+';text-align:left">'+esc(x[1].name)+'</td><td style="'+td+'">'+(x[1].q||0)+'개</td><td style="'+td+';text-align:right">'+(x[1].ft/1000).toFixed(1)+'초</td></tr>').concat(r.map(x=>'<tr'+hl(x)+'><td style="'+td+'">-</td><td style="'+td+';text-align:left">'+esc(x[1].name)+'</td><td style="'+td+'">'+(x[1].q||0)+'개</td><td style="'+td+';text-align:right;opacity:.7">달리는 중</td></tr>')).join('');
-$('et').innerHTML=(all&&k>=0?'<div style="margin-bottom:6px">내 순위 <b style="color:var(--acc)">'+(k+1)+'위</b> · '+(a[k][1].ft/1000).toFixed(1)+'초 · 정답 '+(a[k][1].q||0)+'개</div>':'')+'<table style="width:100%;border-collapse:collapse"><tr style="opacity:.7;font-size:12px"><td style="'+td+'">순위</td><td style="'+td+';text-align:left">이름</td><td style="'+td+'">정답</td><td style="'+td+';text-align:right">기록</td></tr>'+rows+'</table>'}
-function ui(){const n=Object.keys(pls).length;if(ADMIN){const dn=n&&room.phase=='count'&&Object.values(pls).every(p=>p.fin);$('as').textContent='접속 '+n+'명 · 상태: '+(dn?'레이스 종료 · 최종 순위':room.phase=='count'?'레이스 진행':'대기실');drawAdmin()}
-else{$('wl').innerHTML='접속 '+n+'명<br>'+Object.values(pls).map(p=>p.name).join(', ')+'<br>관리자가 시작하면 출발해요'}
-if(!ADMIN&&uid&&room.phase=='count'&&!doneShown&&n&&Object.values(pls).every(p=>p.fin)){doneShown=1;$('end').style.display='flex'}
-if($('end').style.display=='flex')rend()}
-// ---- input
-const K={};let pu=false;
-addEventListener('keydown',e=>{K[e.code]=1;if(qz&&/^Digit[1-4]$/.test(e.code))ansQ(+e.code[5]-1);if(e.code=='KeyE'||e.code=='Enter')pu=true;if(e.code=='Space')e.preventDefault()});addEventListener('keyup',e=>K[e.code]=0);
-document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();K[k]=1;if(k=='use')pu=true});['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>K[k]=0))});
-const wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
-function give(c){if(c.item)return;{const r=(c.pos-1)/Math.max(1,cars.length-1),x=Math.random();c.item=r>.6&&x<.2?'zap':r>.4&&x<.3?'mega':x<.28?'boost':x<.5?'banana':x<.78?'rocket':x<.9?'shield':'boost'}c.wait=1+Math.random()*3}
-function step(dt){
-const ord=[...cars].sort((a,b)=>(b.fin?1e9-b.ft:b.tot)-(a.fin?1e9-a.ft:a.tot));ord.forEach((c,i)=>c.pos=i+1);
-for(const c of cars){if(c.remote)continue;if(qz&&c===me){c.v=0;c.dr=0;c.ch=0;c.boost=0;c.spin=0;c.sa=0;pu=false;continue}let s=0,th=0,br=0,dk=0,use=0;
-if(!c.ai){s=((K.ArrowLeft||K.KeyA||K.bl)?1:0)-((K.ArrowRight||K.KeyD||K.br)?1:0);th=TOUCH||K.ArrowUp||K.KeyW;br=K.ArrowDown||K.KeyS;dk=K.Space||K.ShiftLeft||K.bd;use=pu;pu=false}
-else{const j=(c.idx+9)%N,tx=S[j].x+L[j].x*c.off,tz=S[j].z+L[j].z*c.off,d=wr(Math.atan2(tx-c.x,tz-c.z)-c.h);s=Math.max(-1,Math.min(1,d*2.5));th=1;c.wait-=dt;if(c.item&&c.wait<=0&&!c.fin)use=1}
-if(c.sh>0)c.sh-=dt;if(c.spin>0){c.spin-=dt;c.sa+=dt*14;s=0;th=0;dk=0;c.v*=1-1.5*dt}else c.sa=0;
-if(dk&&!c.dr&&Math.abs(s)>.3&&c.v>20&&c.spin<=0){c.dr=s>0?1:-1;c.ch=0}
-if(c.dr){c.ch+=dt*(s*c.dr>0?1.4:1);if(!dk||c.v<14||c.spin>0){if(c.ch>2)c.boost=1.6;else if(c.ch>1)c.boost=.9;c.dr=0;c.ch=0}}
-if(use&&c.item){if(c.item=='boost')c.boost=Math.max(c.boost,1.8);else if(c.item=='shield')c.sh=6;else if(c.item=='mega'){c.boost=3.2;c.sh=3.2}else if(c.item=='rocket')fire(c);else if(c.item=='zap')FX.push({k:'zap',o:uid,at:c.tot,t:sNow()});else{const m=new THREE.Mesh(new THREE.SphereGeometry(1,8,8),bnm);m.scale.y=.6;const bx=c.x-Math.sin(c.a)*4,bz=c.z-Math.cos(c.a)*4;m.position.set(bx,gAt(bx,bz,c.idx)+.6,bz);scene.add(m);bans.push({m,x:bx,z:bz,own:c,age:0,k:BN.push({x:bx,z:bz,o:uid}).key})}c.item=null}
-const sp=Math.min(1,Math.abs(c.v)/15);
-c.h+=(c.dr?(c.dr*.6+s*.5):s)*c.kt.t*sp*(c.v<0?-1:1)*dt;
-c.a+=wr(c.h-c.a)*Math.min(1,(c.dr?3.5:10)*dt);
-const rb=c.ai&&!c.fin?Math.max(.9,Math.min(1.08,1+(me.tot-c.tot)*.0012)):1,off=c.dist>W/2+1.5;
-const mxv=c.kt.v*(c.ai?c.sk*rb:1)*(c.boost>0?1.4:1)*(off?.5:1)*(c.rw>.3?.3:1)*(1-Math.max(-.12,Math.min(.22,(c.sl||0)*1.4)))*(c.dr?.85:1);if(c.boost>0)c.boost-=dt;
-if(th&&c.spin<=0){if(c.v<mxv)c.v=Math.min(mxv,c.v+c.kt.a*(c.boost>0?3:1)*dt)}
-else if(br)c.v=Math.max(-12,c.v-55*dt);else c.v=c.v>0?Math.max(0,c.v-12*dt):Math.min(0,c.v+12*dt);
-if(c.v>mxv)c.v=Math.max(mxv,c.v-35*dt);
-c.x+=Math.sin(c.a)*c.v*dt;c.z+=Math.cos(c.a)*c.v*dt;
-const nr=nearest(c.x,c.z,c.idx,c.a);let di=nr.mi-c.idx;if(di>N/2)di-=N;if(di<-N/2)di+=N;c.tot+=di;c.idx=nr.mi;c.dist=nr.lat;c.br=nr.br;
-{const fw=Math.sin(c.a)*nr.tx+Math.cos(c.a)*nr.tz,bw=Math.abs(c.v)>3&&fw*Math.sign(c.v)<-.25;c.rw=bw?c.rw+dt:Math.max(0,c.rw-2*dt);if(c.rw>.3)c.v*=1-3*dt;if(c.rw>1.5)c.h+=wr(Math.atan2(nr.tx,nr.tz)-c.h)*3*dt}
-const w3=c.tot>=2*N,lim=w3?W/2-1:W/2+14;if(c.dist>lim){const f=w3?Math.max(lim/c.dist,1-6*dt):lim/c.dist;c.x=nr.px+(c.x-nr.px)*f;c.z=nr.pz+(c.z-nr.pz)*f;c.v*=1-2*dt}
-c.y=gy(nr.h,Math.min(nr.lat,lim));c.sl=nr.sl;
-const wl=c.tot>=2*N;
-for(const b of boxes){if(b.t>0||(b.ex&&!wl)||(b.sh&&c.tot<N))continue;const dx=c.x-b.m.position.x,dz=c.z-b.m.position.z;
-const hit=wl?Math.abs(dx*Math.cos(b.th)-dz*Math.sin(b.th))<=2.9&&Math.abs(dx*Math.sin(b.th)+dz*Math.cos(b.th))<=1.3+Math.abs(c.v)*dt:dx*dx+dz*dz<7;
-if(hit&&!qz){const lp=Math.floor(c.tot/N);if(c.bx!==b){c.bx=b;c.bq=lp==2||(lp==1&&Math.random()<.5)}
-const eat=()=>b.row.forEach(r=>{r.t=1e9;r.m.visible=false});
-if(c.bq){ask(c);eat();c.bx=null}else if(!c.item){give(c);eat();c.bx=null}}}
-if(c.bx&&(c.bx.m.position.x-c.x)**2+(c.bx.m.position.z-c.z)**2>=7)c.bx=null;
-for(let i=bans.length-1;i>=0;i--){const b=bans[i],dx=b.x-c.x,dz=b.z-c.z;if(dx*dx+dz*dz<5&&(b.own!==c||b.age>1)){if(c.sh>0)c.sh=0;else{c.spin=1.1;c.v*=.3;c.dr=0}scene.remove(b.m);bans.splice(i,1);if(b.k)BN.child(b.k).remove()}}
-if(!c.fin&&c.tot>=3*N){c.fin=true;c.ai=true;c.ft=performance.now()-t0+(c.adj||0);fin.push(c);if(c===me)end()}}
-bans.forEach(b=>b.age+=dt);boxes.forEach(b=>{if(b.t>0){b.t-=dt;if(b.t<=0)b.m.visible=bv(b)}});
-for(const b of cars){if(!me||b===me)continue;const a=me,dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<3.4&&d>.01){const p=(3.4-d)/d*.65;a.x-=dx*p;a.z-=dz*p;a.v*=Math.abs(a.v-b.v)>14?.8:.97}}}
-function end(){setTimeout(()=>{$('end').style.display='flex';rend()},900)}
-const HERBS=['부여읍','규암면','은산면','외산면','내산면','구룡면','홍산면','옥산면','남면','충화면','양화면','임천면','장암면','세도면','석성면','초촌면','부소산','낙화암','고란사','궁남지','정림사지','백마강','능산리','무량사','사비성','구드래','성흥산','대재각'];
-const rndHerb=ex=>{const l=HERBS.filter(h=>!ex.includes(h)),a=l.length?l:HERBS;return a[Math.floor(Math.random()*a.length)]};
-$('nm').textContent=rndHerb([]);$('nmr').onclick=()=>{$('nm').textContent=rndHerb([$('nm').textContent])};
-$('st').onclick=()=>{if(!PL)return;if(room.phase!='lobby'){$('jm').textContent='레이스가 진행 중이에요. 다음 판을 기다려 주세요.';return}
-if(Object.keys(pls).length>=MAXP){$('jm').textContent='정원('+MAXP+'명)이 찼어요.';return}
-uid='p'+Math.random().toString(36).slice(2,8);const r=PL.child(uid);r.onDisconnect().remove();
-const used=Object.values(pls).map(q=>q.name);let hn=$('nm').textContent;if(used.includes(hn))hn=rndHerb(used);
-r.set({name:hn,st:sel,bs:bdSel,col:colSel,x:0,z:0,h:0,v:0,tot:-N,fin:0,ft:0,dr:0,q:0,ch:0,b:0,j:firebase.database.ServerValue.TIMESTAMP});
-if(pv)scene.remove(pv);$('menu').style.display='none';state='wait';$('wait').style.display='flex'};
-$('re').onclick=()=>$('end').style.display='none';
-if(FB.apiKey.startsWith('YOUR')){document.body.insertAdjacentHTML('beforeend','<div class="p" style="z-index:9"><div><h1>설정 필요</h1><p>파일 상단의 FB 값을 내 Firebase 프로젝트 값으로 바꿔 주세요.</p></div></div>')}
-else{firebase.initializeApp(FB);const db=firebase.database();RM=db.ref('room');PL=RM.child('players');BN=RM.child('bans');FX=RM.child('fx');FX.on('child_added',x=>onFx(x.val()));
-db.ref('.info/serverTimeOffset').on('value',x=>sOff=x.val()||0);
-RM.child('state').on('value',x=>{room=x.val()||{phase:'lobby'};onPhase()});
-PL.on('value',x=>{pls=x.val()||{};sync();dirty=1});
-BN.on('child_added',x=>{const v=x.val();if(v.o!=uid)mkBan(x.key,v)});
-BN.on('child_removed',x=>{bans=bans.filter(b=>{if(b.k==x.key){scene.remove(b.m);return false}return true})});
-if(ADMIN){$('menu').style.display='none';$('adm').style.display='flex';state='admin';
-$('a1').onclick=()=>{if(room.phase=='lobby'&&Object.keys(pls).length)RM.child('state').set({phase:'count',startAt:sNow()+1500})};
-if(pv)scene.remove(pv);document.querySelectorAll('.tb').forEach(b=>b.remove());
-$('sbp').onclick=()=>cyc(-1);$('sbx').onclick=()=>cyc(1);$('sbu').onclick=unwatch;
-$('ar').onclick=e=>{const r=e.target.closest('[data-id]');if(r)watch(r.dataset.id)};
-$('am').onclick=ev=>{const cv=$('am'),b=cv.getBoundingClientRect(),x=(ev.clientX-b.left)*cv.width/b.width,y=(ev.clientY-b.top)*cv.height/b.height;let best=null,bd=900;dots.forEach(d=>{const dd=(d.a[0]-x)**2+(d.a[1]-y)**2;if(dd<bd){bd=dd;best=d}});if(best)watch(best.id)};
-$('a2').onclick=()=>{BN.remove();FX.remove();RM.child('state').set({phase:'lobby'})}}}
-const rkm=new THREE.MeshLambertMaterial({color:0xff5522,emissive:0x662200});
-function hit(c,t,vf){if(c.sh>0){c.sh=0;return}c.spin=t;c.v*=vf;c.dr=0}
-function fire(c){const o=[...cars].sort((a,b)=>b.tot-a.tot),i=o.indexOf(c),t=i>0?o[i-1]:o[1];if(t)FX.push({k:'rk',o:uid,to:t.id,x:+c.x.toFixed(1),z:+c.z.toFixed(1),t:sNow()})}
-function onFx(v){if((state!='race'&&!ADMIN)||sNow()-v.t>4000)return;
-if(v.k=='rk'){const m=new THREE.Mesh(new THREE.ConeGeometry(.6,2.4,8).rotateX(Math.PI/2),rkm);m.position.set(v.x,1.2,v.z);scene.add(m);rks.push({m,x:v.x,z:v.z,to:v.to,age:0})}
-else if(v.k=='zap'&&v.o!=uid&&me&&me.tot>v.at){hit(me,.9,.4);$('msg').textContent='⚡';setTimeout(()=>{if(state=='race')$('msg').textContent=''},600)}}
-function updRk(dt){for(let i=rks.length-1;i>=0;i--){const r=rks[i],t=cars.find(c=>c.id==r.to);r.age+=dt;if(!t||r.age>8){scene.remove(r.m);rks.splice(i,1);continue}
-const dx=t.x-r.x,dz=t.z-r.z,d=Math.hypot(dx,dz);if(d<3){if(t===me)hit(me,1.4,.2);scene.remove(r.m);rks.splice(i,1);continue}
-r.x+=dx/d*100*dt;r.z+=dz/d*100*dt;r.m.position.set(r.x,1.2+(t.y||0),r.z);r.m.rotation.y=Math.atan2(dx,dz)}}
-let spec=null,dots=[];
-function watch(id){spec=id;$('adm').style.display='none';$('sb').style.display='flex'}
-function unwatch(){spec=null;$('adm').style.display='flex';$('sb').style.display='none';['rank','lap','spd','item'].forEach(k=>$(k).textContent='');dirty=1}
-function cyc(d){const ids=Object.keys(pls).sort((a,b)=>pls[a].j-pls[b].j);if(!ids.length)return unwatch();const i=ids.indexOf(spec);spec=ids[(i+d+ids.length)%ids.length]}
-function spCam(dt){if(!spec)return;const t=cars.find(c=>c.id==spec);if(!t){$('sbn').textContent='(퇴장)';return}
-const d=9+t.v*.06,tx=t.x-Math.sin(t.h)*d,tz=t.z-Math.cos(t.h)*d,f=Math.min(1,9*dt);
-cam.position.x+=(tx-cam.position.x)*f;cam.position.z+=(tz-cam.position.z)*f;cam.position.y+=(t.y+4.4-cam.position.y)*f;
-cam.lookAt(t.x+Math.sin(t.h)*6,t.y+1.5,t.z+Math.cos(t.h)*6);cam.fov+=((70+(t.boost>0?14:t.v*.2))-cam.fov)*f;cam.updateProjectionMatrix();
-const o=[...cars].sort((a,b)=>(b.fin?1e9-b.ft:b.tot)-(a.fin?1e9-a.ft:a.tot));
-$('sbn').textContent=t.name;$('rank').textContent=(o.indexOf(t)+1)+'위';$('lap').textContent='LAP '+Math.min(3,Math.max(1,Math.floor(t.tot/N)+1))+'/3';$('spd').textContent=Math.round(Math.abs(t.v)*3.2)+' km/h'}
-const QB=[
-['광개토태왕릉비를 세운 고구려의 왕은?','장수왕','소수림왕','문자왕','고국천왕'],
-['신라가 삼국 통일을 완성한 해는?','676년','668년','660년','698년'],
-['훈민정음을 만든 조선의 왕은?','세종','태종','세조','정조'],
-['한산도 대첩에서 승리한 장군은?','이순신','권율','김시민','곽재우'],
-['고려를 세운 인물은?','왕건','궁예','견훤','최영'],
-['조선을 세운 인물은?','이성계','정도전','왕건','이방원'],
-['팔만대장경판이 보관된 절은?','해인사','불국사','통도사','송광사'],
-['대한민국 임시정부가 처음 세워진 도시는?','상하이','충칭','베이징','도쿄'],
-['3·1 운동이 일어난 해는?','1919년','1910년','1945년','1950년'],
-['광복절은 몇 월 며칠일까?','8월 15일','3월 1일','10월 3일','6월 25일'],
-['6·25 전쟁이 일어난 해는?','1950년','1945년','1948년','1960년'],
-['고조선을 세웠다고 전해지는 인물은?','단군왕검','주몽','박혁거세','온조'],
-['고구려를 세운 인물은?','주몽','온조','박혁거세','대조영'],
-['발해를 세운 인물은?','대조영','왕건','연개소문','장보고'],
-['숙종 때 일본에 건너가 독도가 우리 땅임을 주장한 인물은?','안용복','이순신','김정호','장보고'],
-['동학농민운동을 이끈 인물은?','전봉준','김옥균','홍경래','최제우'],
-['수원 화성을 쌓을 때 쓴 거중기를 만든 학자는?','정약용','박지원','김정호','장영실'],
-['세종 때 측우기와 자격루를 만든 과학자는?','장영실','정약용','이천','허준'],
-['현존하는 세계에서 가장 오래된 금속활자본은?','직지심체요절','팔만대장경','훈민정음해례본','무구정광대다라니경'],
-['거란의 침입 때 담판으로 강동 6주를 얻은 인물은?','서희','강감찬','윤관','최영'],
-['귀주 대첩에서 거란군을 크게 물리친 장군은?','강감찬','서희','을지문덕','양만춘'],
-['4·19 혁명이 일어난 해는?','1960년','1950년','1972년','1987년'],
-['대동여지도를 만든 인물은?','김정호','정약용','박지원','이중환']];
-let qz=null,qi=[];
-function ask(c){if(!qi.length)qi=QB.map((_,i)=>i).sort(()=>Math.random()-.5);const q=QB[qi.pop()],ch=q.slice(1).sort(()=>Math.random()-.5);qz={a:ch.indexOf(q[1]),t:10};
-$('qq').textContent=q[0];$('qa').innerHTML='';ch.forEach((x,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+x;b.style.cssText='padding:11px 6px;border-radius:12px;border:2px solid #fff3;background:#0006;color:#fff;font-size:14px;font-weight:700';b.onclick=()=>ansQ(i);$('qa').appendChild(b)});$('qt').style.width='100%';$('qr').textContent='';$('qz').style.display='block'}
-function ansQ(i){if(!qz||qz.rev)return;const ok=i==qz.a,cur=qz,bs=[...$('qa').children];
-if(ok){qz=null;$('qz').style.display='none';if(me){me.qc++;me.adj=(me.adj||0)-300;give(me)}$('msg').textContent='⭕ -0.3초';setTimeout(()=>{if(state=='race')$('msg').textContent=''},900);return}
-cur.rev=1;if(me)me.adj=(me.adj||0)+300;$('qt').style.width='0%';bs.forEach((b,k)=>{b.disabled=true;if(k==cur.a)b.style.background='#1f9d55';else if(k==i)b.style.background='#c0392b'});
-$('qr').textContent=(i<0?'⏰ 시간 초과':'❌ 오답')+' · 정답: '+bs[cur.a].textContent.replace(/^\d+\.\s*/,'')+' · 기록 +0.3초';
-setTimeout(()=>{if(qz===cur){qz=null;$('qz').style.display='none';$('qr').textContent=''}},1800)}
-// ---- loop
-let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(tcar&&$('menu').style.display!='none'){tpiv.rotation.y+=dt*.8;tr.render(ts,tc)}if(me&&uid&&now-lw>120&&(state=='count'||state=='race')){lw=now;PL.child(uid).update({x:+me.x.toFixed(1),z:+me.z.toFixed(1),h:+me.h.toFixed(2),v:+me.v.toFixed(1),tot:me.tot,fin:me.fin?1:0,ft:me.ft||0,dr:me.dr,q:me.qc,ch:+me.ch.toFixed(1),b:me.boost>0?1:0,s:me.sh>0?1:0})}if(dirty){dirty=0;ui()}if(qz&&!qz.rev){qz.t-=dt;$('qt').style.width=Math.max(0,qz.t*10)+'%';if(qz.t<=0)ansQ(-1)}
-if(state=='count'){cd=(room.startAt+3500-sNow())/1000;const n=Math.ceil(cd);$('msg').textContent=n>0?n:'GO!';if(cd<=0){state='race';t0=performance.now()+cd*1000;setTimeout(()=>{if(state=='race')$('msg').textContent=''},800)}}
-if(state=='race')step(dt);if(state=='race'||ADMIN)updRk(dt);
-cars.forEach(c=>{if(c.remote){const f=Math.min(1,10*dt);c.x+=(c.tx-c.x)*f;c.z+=(c.tz-c.z)*f;c.h+=(c.th-c.h)*f;const nr=nearest(c.x,c.z,((c.tot%N)+N)%N,c.h);c.y+=(gy(nr.h,nr.lat)-c.y)*Math.min(1,12*dt);c.sl=nr.sl}c.pt+=(Math.atan(c.sl)-c.pt)*Math.min(1,8*dt);c.m.position.set(c.x,c.y,c.z);c.m.rotation.y=c.h+c.sa;c.m.rotation.x=-c.pt;const s=c.m.userData.sp;s.visible=!!c.dr||c.boost>0;c.m.userData.shm.visible=c.sh>0;s.material.color.setHex(c.dr?(c.ch>2?0xff44ff:c.ch>1?0xff9900:0x44aaff):0xffee00)});
-{const wl=!!me&&me.tot>=2*N,s2=!!me&&me.tot>=N,ln=me?Math.floor(me.tot/N):-9;if(wl!==wallOn||s2!==shOn||ln!==curLap){wallOn=wl;shOn=s2;if(ln!==curLap){curLap=ln;boxes.forEach(b=>b.t=0)}boxes.forEach(b=>{b.m.scale.x=wl?2.5:1;b.m.visible=bv(b)})}}
-boxes.forEach(b=>{b.m.rotation.y=wallOn?b.th:b.m.rotation.y+dt*2});
-if(ADMIN){spCam(dt)}else if((state!='count'&&state!='race')||!me){const a=now/3000,q=state=='menu'?{x:0,z:-700}:S[N-10];cam.position.set(q.x+Math.cos(a)*34,14,q.z+Math.sin(a)*34);cam.lookAt(q.x,1,q.z)}
-else{ca=me.h*.6+me.a*.4;const d=9+me.v*.06,tx=me.x-Math.sin(ca)*d,tz=me.z-Math.cos(ca)*d,f=Math.min(1,9*dt);
-cam.position.x+=(tx-cam.position.x)*f;cam.position.z+=(tz-cam.position.z)*f;cam.position.y+=(me.y+4.4-cam.position.y)*f;
-cam.lookAt(me.x+Math.sin(ca)*6,me.y+1.5,me.z+Math.cos(ca)*6);cam.fov+=((70+(me.boost>0?14:me.v*.2))-cam.fov)*f;cam.updateProjectionMatrix();
-$('rank').textContent=me.pos+'위';$('lap').textContent='LAP '+Math.min(3,Math.max(1,Math.floor(me.tot/N)+1))+'/3';
-$('spd').textContent=Math.round(Math.abs(me.v)*3.2)+' km/h';$('item').textContent=({boost:'🍄',banana:'🍌',rocket:'🚀',shield:'🛡️',zap:'⚡',mega:'⭐'})[me.item]||'';
-{const ct=me.idx>=FA-6&&me.idx<=FZ+6&&me.tot>=0&&me.tot<3*N?(me.br?'🟣 짧은 길 · 퀴즈 상자 많음 · 언덕':'🟢 긴 길'):'';if($('cr').textContent!==ct)$('cr').textContent=ct}
-$('wn').style.display=me.rw>.3?'block':'none';$('gw').style.opacity=me.dr?1:0;$('g').style.width=Math.min(100,me.ch*50)+'%';$('g').style.background=me.ch>2?'#ff44ff':me.ch>1?'#ff9900':'#4aa8ff'}
-mx.clearRect(0,0,120,120);mx.drawImage(mb,0,0);cars.forEach(c=>{const q=mp(c.x,c.z);mx.fillStyle=(c===me||c.id==spec)?'#ffb703':'#fb5607';mx.beginPath();mx.arc(q[0],q[1],(c===me||c.id==spec)?4.5:3,0,7);mx.fill()});
-if(!ADMIN||spec)ren.render(scene,cam)}
-requestAnimationFrame(loop);
-</script></body></html>
+:root{--ink:#26344a;--paper:#fffaf0;--line:#d8c9a7;--accent:#315f91;--ok:#1f7a4c;--warn:#b45309;--danger:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{padding:18px 16px;text-align:center;background:#fff;border-bottom:1px solid #e2e5e9}
+header h1{margin:0;font-size:clamp(20px,4vw,28px)}
+header p{margin:6px 0 0;color:#687386;font-size:13px}
+.sync-pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534}
+.sync-pill.err{background:#fef2f2;color:#b91c1c}
+main{max-width:1080px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}
+main.single-col{grid-template-columns:1fr}
+.panel{background:#fff;border:1px solid #e1e5eb;border-radius:16px;padding:14px;box-shadow:0 3px 14px #17243a0a}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:0}
+.poster-wrap{background:#e9edf2;border-radius:12px;padding:12px}
+canvas{display:block;width:100%;height:auto;background:var(--paper);border-radius:5px;touch-action:none;box-shadow:0 2px 9px #0002}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+button{border:1px solid #d8dee7;background:#fff;color:#26344a;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#f7f9fc}
+button.active{background:#e7f0fa;border-color:#5682b2;color:#204d7a}
+button.btn-ok{background:#e8f6ee;border-color:#8fd1ad;color:var(--ok)}
+button.btn-warn{background:#fef5e7;border-color:#f3c677;color:var(--warn)}
+button.btn-danger{background:#fef2f2;border-color:#f3b5b5;color:var(--danger)}
+.primary{background:#315f91;color:#fff;border-color:#315f91;width:100%;padding:13px;margin-top:12px;font-size:15px}
+.primary:hover{background:#274e78}
+.colors{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 15px}
+.swatch{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #d5d9df}
+.swatch.selected{outline:3px solid #315f91;outline-offset:2px}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 6px}
+.req{color:var(--danger);margin-left:2px}
+input[type=range]{width:100%;accent-color:#315f91}
+input[type=text],input[type=password]{width:100%;border:1px solid #d8dee7;border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;background:#fff}
+input[type=text]:focus,input[type=password]:focus{outline:2px solid #315f9133;border-color:#315f91}
+.hint{font-size:12px;color:#778195;line-height:1.5}
+
+/* 강물처럼 흐르는 전시장 무대 */
+.gallery-panel{position:relative}
+.gallery-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage{
+  height:450px;
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 20% 20%, #ffffff88 0%, transparent 45%),
+    linear-gradient(180deg, #e4f1f8 0%, #d5ebf2 48%, #bfe0ea 100%);
+  box-shadow:inset 0 2px 14px #1d4e6618;
+}
+.river-wave{
+  position:absolute;
+  left:-10%;
+  width:120%;
+  height:56px;
+  border-radius:50%;
+  background:#ffffff36;
+  pointer-events:none;
+  animation:waveDrift 12s ease-in-out infinite;
+}
+@keyframes waveDrift{
+  0%,100%{transform:translateX(-2%) scaleY(1)}
+  50%{transform:translateX(2%) scaleY(1.15)}
+}
+
+.river-item{
+  position:absolute;
+  top:0;
+  left:0;
+  width:132px;
+  background:#fff;
+  padding:5px;
+  border-radius:10px;
+  box-shadow:0 8px 20px #16364928;
+  cursor:pointer;
+  will-change:transform;
+}
+.river-item img{
+  width:100%;
+  aspect-ratio:720/920;
+  object-fit:contain;
+  background:var(--paper);
+  display:block;
+  border-radius:5px;
+}
+
+.gallery-panel:fullscreen,
+.gallery-panel:-webkit-full-screen{
+  border-radius:0;
+  border:0;
+  padding:20px 24px;
+  display:flex;
+  flex-direction:column;
+  background:#eaf4f8;
+}
+.gallery-panel:fullscreen .stage,
+.gallery-panel:-webkit-full-screen .stage{
+  flex:1;
+  height:auto;
+  min-height:0;
+}
+.gallery-panel:fullscreen .river-item,
+.gallery-panel:-webkit-full-screen .river-item{
+  width:clamp(160px,15vw,250px);
+  padding:7px;
+}
+.gallery-panel:fullscreen .modal-box,
+.gallery-panel:-webkit-full-screen .modal-box{
+  max-width:min(720px,90vw);
+  padding:18px;
+}
+.gallery-panel:fullscreen .modal-box img,
+.gallery-panel:-webkit-full-screen .modal-box img{
+  max-height:76vh;
+  width:auto;
+  max-width:100%;
+  margin:0 auto;
+}
+
+/* 관리자 잠금 & 관리 목록 */
+.lock-card{max-width:380px;margin:20px auto;border:1px solid #e1e6ee;border-radius:14px;padding:20px;background:#fafbfd;text-align:center}
+.lock-row{display:flex;gap:8px;margin-top:12px}
+.lock-row input{flex:1}
+.pin-change-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 14px;padding-top:10px;border-top:1px dashed #dde3ec}
+.pin-change-box input{width:140px;padding:7px 9px;font-size:13px}
+.admin-section{border:1px solid #e6ebf2;border-radius:12px;padding:12px;margin-top:14px;background:#fafbfd}
+.admin-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:6px}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.art-card{background:#fff;border:1.5px solid #dce2ea;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.art-card.selected{border-color:#315f91;background:#f2f7fd;box-shadow:0 0 0 2px #315f9126}
+.art-card.published{border-color:#8fd1ad}
+.art-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#64748b}
+.art-top label{margin:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;font-weight:700;color:#26344a}
+.art-card img{width:100%;aspect-ratio:720/920;object-fit:contain;background:var(--paper);border:1px solid #ece6d8;border-radius:6px;cursor:pointer}
+.author-name{font-size:12px;font-weight:700;color:#26344a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.status-pill.pending{background:#fef3c7;color:#92400e}
+.status-pill.live{background:#dcfce7;color:#166534}
+.art-btns{display:flex;gap:4px}
+.art-btns button{padding:5px 7px;font-size:11px;border-radius:7px;flex:1}
+.empty-box{text-align:center;padding:24px 12px;color:#778195;font-size:13px;background:#fff;border:1px dashed #d8dee7;border-radius:10px}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* 확대 모달 */
+.modal{position:fixed;inset:0;background:#0f172a88;display:none;align-items:center;justify-content:center;padding:16px;z-index:2147483647}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:14px;box-shadow:0 16px 40px #0005}
+.modal-box img{width:100%;display:block;border-radius:8px;background:var(--paper)}
+.modal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+
+@media(max-width:760px){
+  main{grid-template-columns:1fr;padding:10px}
+  .stage{height:380px}
+  .river-item{width:104px}
+  .art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">🗳️ 우리들의 선거 포스터 만들기</h1>
+  <p id="pageSub">포스터 전체를 나만의 그림과 색깔로 자유롭게 꾸며보세요.</p>
+  <span class="sync-pill" id="syncStatus">Firebase Realtime DB 연결 중...</span>
+</header>
+
+<main id="mainLayout">
+  <!-- [A] 작품 만들기 전용 화면 (기본 주소에서 표시) -->
+  <section class="panel" id="createSection">
+    <h2>나만의 포스터</h2>
+    <div class="poster-wrap">
+      <canvas id="poster" width="720" height="920" aria-label="선거 포스터 색칠 캔버스"></canvas>
+    </div>
+    <div class="toolbar">
+      <button id="pen" class="active">🖌️ 색칠하기</button>
+      <button id="eraser">지우개</button>
+      <button id="undo">↶ 되돌리기</button>
+      <button id="reset">도안 초기화</button>
+    </div>
+    <label>색상 선택</label>
+    <div class="colors" id="colors"></div>
+    <label for="brush">붓 크기: <span id="brushVal">12</span></label>
+    <input id="brush" type="range" min="2" max="40" value="12">
+
+    <label for="submitterName">제출자 이름 <span class="req">*</span></label>
+    <input id="submitterName" type="text" maxlength="30" placeholder="이름을 꼭 입력해주세요 (필수)" required>
+
+    <button class="primary" id="submit">📤 포스터 제출하기</button>
+    <p class="hint" id="message" role="status">이름을 입력하고 그림을 그린 뒤 제출하면 관리자 확인 후 전시장에 게시됩니다.</p>
+  </section>
+
+  <aside class="panel" id="createGuideAside">
+    <h2>체험 안내</h2>
+    <p class="hint">
+      ① 포스터 전체 공간에 자유롭게 그림을 그려보세요.<br>
+      ② <strong>제출자 이름(필수)</strong>을 입력한 뒤 제출 버튼을 눌러주세요.<br>
+      ③ 관리자가 승인해 게시한 그림만 전시장에 흐르듯 공개됩니다.
+    </p>
+    <p class="hint" style="margin-top:20px">※ 박물관 교육용 가상 선거 체험입니다. 실제 후보자·정당과 무관합니다.</p>
+  </aside>
+
+  <!-- [B] 전시장 + 관리자 통합 화면 (#admin 또는 ?mode=admin 접속 시 표시) -->
+  <div id="adminGallerySection" class="stack" style="display:none">
+    <!-- 작품 전시장 -->
+    <section class="panel gallery-panel" id="galleryPanel">
+      <div class="admin-head">
+        <div>
+          <h2>✨ 상상 포스터 전시장</h2>
+          <p class="hint" style="margin:0">게시된 그림들이 강물처럼 지나갑니다. 그림을 누르면 크게 볼 수 있어요. (단축키: F 전체화면 / ESC 종료)</p>
+        </div>
+        <div class="gallery-head-right">
+          <span class="hint" id="count" style="font-weight:700">전시 작품 0개</span>
+          <button id="fullscreenBtn" type="button">⛶ 전체화면</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="river-wave" style="top:18%;animation-delay:0s"></div>
+        <div class="river-wave" style="top:48%;animation-delay:-4s"></div>
+        <div class="river-wave" style="top:76%;animation-delay:-8s"></div>
+        <div id="floating"></div>
+      </div>
+    </section>
+
+    <!-- 관리자 페이지 -->
+    <section class="panel">
+      <div id="adminLockScreen" class="lock-card">
+        <div style="font-size:30px">🔐</div>
+        <h2 style="margin-top:8px">관리자 페이지 잠금</h2>
+        <p class="hint">관리자 접속 코드를 입력하세요.</p>
+        <form id="pinForm" class="lock-row">
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="접속 코드 입력" required>
+          <button type="submit" class="btn-ok">잠금 해제</button>
+        </form>
+        <p class="hint" id="pinMessage" style="color:var(--danger);min-height:18px;margin-top:8px"></p>
+      </div>
+
+      <div id="adminDashboard" style="display:none">
+        <div class="admin-head">
+          <div>
+            <h2>🛡️ 관리자 페이지</h2>
+            <p class="hint" style="margin:0">제출된 그림을 선택해 전시장에 게시하고, 전체 게시된 그림을 관리할 수 있습니다.</p>
+          </div>
+          <button id="lockAdminBtn" class="btn-warn">🔒 다시 잠금</button>
+        </div>
+
+        <div class="pin-change-box">
+          <span class="hint" style="margin:0"><strong>새 접속 코드:</strong></span>
+          <input id="newPinInput" type="password" maxlength="12" placeholder="4자리 이상 새 코드">
+          <button id="savePinBtn">코드 변경</button>
+          <span class="hint" id="pinChangeMsg" style="margin:0"></span>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-head">
+            <h3>📥 제출된 그림 (게시 선택 대기: <span id="pendingCountText">0</span>개)</h3>
+            <div class="admin-actions">
+              <button id="selectAllPending">전체 선택</button>
+              <button id="clearSelectPending">선택 해제</button>
+              <button id="publishSelected" class="btn-ok">✅ 선택 그림 게시</button>
+              <button id="deleteSelectedPending" class="btn-danger">선택 삭제</button>
+            </div>
+          </div>
+          <div id="pendingList"></div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-head">
+            <h3>🖼️ 전체 게시된 그림 (<span id="publishedCountText">0</span>개)</h3>
+            <div class="admin-actions">
+              <button id="unpublishAll" class="btn-warn">전체 게시 내리기</button>
+            </div>
+          </div>
+          <div id="publishedList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- 그림 확대 모달 -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">그림 미리보기</h3>
+    <p class="hint" id="modalMeta" style="margin:4px 0 10px"></p>
+    <img id="modalImg" alt="확대된 포스터 그림">
+    <div class="modal-foot">
+      <span class="hint" id="modalStatus"></span>
+      <button id="closeModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+  getDatabase, ref, set, update, remove, onValue
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD7cif4wojeQKBNzSRyErttwAYkBDGSuso",
+  authDomain: "vote-3a063.firebaseapp.com",
+  databaseURL: "https://vote-3a063-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "vote-3a063",
+  storageBucket: "vote-3a063.firebasestorage.app",
+  messagingSenderId: "96359330640",
+  appId: "1:96359330640:web:d8633f3d8e89245ee17255"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const postersRef = ref(db, 'posters');
+
+function isAdminGalleryMode() {
+  const params = new URLSearchParams(location.search);
+  return location.hash === '#admin' || params.get('mode') === 'admin';
+}
+
+function applyRouteMode() {
+  const adminMode = isAdminGalleryMode();
+  document.getElementById('createSection').style.display = adminMode ? 'none' : 'block';
+  document.getElementById('createGuideAside').style.display = adminMode ? 'none' : 'block';
+  document.getElementById('adminGallerySection').style.display = adminMode ? 'flex' : 'none';
+  document.getElementById('mainLayout').classList.toggle('single-col', adminMode);
+
+  if (adminMode) {
+    document.getElementById('pageTitle').textContent = '✨ 작품 전시장 & 🛡️ 관리자 페이지';
+    document.getElementById('pageSub').textContent = '전시장 실시간 화면과 관리자 게시 관리를 함께 확인할 수 있습니다.';
+  } else {
+    document.getElementById('pageTitle').textContent = '🗳️ 우리들의 선거 포스터 만들기';
+    document.getElementById('pageSub').textContent = '포스터 전체를 나만의 그림과 색깔로 자유롭게 꾸며보세요.';
+  }
+}
+
+applyRouteMode();
+window.addEventListener('hashchange', applyRouteMode);
+
+// 작품 전시장 전체화면 제어 & 모달 위치 동기화
+const galleryPanel = document.getElementById('galleryPanel');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+const modal = document.getElementById('previewModal');
+
+function isGalleryFullscreen() {
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  return fsEl === galleryPanel;
+}
+
+function syncModalContainerWithFullscreen() {
+  if (isGalleryFullscreen()) {
+    if (modal.parentElement !== galleryPanel) {
+      galleryPanel.appendChild(modal);
+    }
+  } else {
+    if (modal.parentElement !== document.body) {
+      document.body.appendChild(modal);
+    }
+  }
+}
+
+function updateFullscreenButton() {
+  const active = isGalleryFullscreen();
+  fullscreenBtn.textContent = active ? '✕ 전체화면 닫기' : '⛶ 전체화면';
+  fullscreenBtn.classList.toggle('active', active);
+  syncModalContainerWithFullscreen();
+}
+
+async function toggleGalleryFullscreen() {
+  if (!isAdminGalleryMode()) return;
+  try {
+    if (!isGalleryFullscreen()) {
+      if (galleryPanel.requestFullscreen) {
+        await galleryPanel.requestFullscreen();
+      } else if (galleryPanel.webkitRequestFullscreen) {
+        galleryPanel.webkitRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+  } catch (err) {
+    console.error('전체화면 전환 실패:', err);
+  }
+}
+
+fullscreenBtn.onclick = toggleGalleryFullscreen;
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+
+document.addEventListener('keydown', e => {
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.key === 'Escape' && modal.classList.contains('open')) {
+    modal.classList.remove('open');
+    return;
+  }
+  if (e.key.toLowerCase() === 'f' && isAdminGalleryMode()) {
+    e.preventDefault();
+    toggleGalleryFullscreen();
+  }
+});
+
+// 관리자 PIN (기본값 3693)
+const PIN_STORAGE_KEY = 'vote_admin_pin_v2';
+const DEFAULT_PIN = '3693';
+
+function getAdminPin() {
+  return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+}
+function setAdminPin(newPin) {
+  localStorage.setItem(PIN_STORAGE_KEY, newPin);
+}
+
+let isAdminUnlocked = false;
+let selectedPendingIds = new Set();
+let items = [];
+let nextSeq = 1;
+
+function recomputeNextSeq() {
+  nextSeq = items.reduce((m, it) => Math.max(m, Number(it.seq) || 0), 0) + 1;
+}
+
+function formatTime(ts) {
+  if (!ts) return '-';
+  return new Date(ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function syncLockUI() {
+  document.getElementById('adminLockScreen').style.display = isAdminUnlocked ? 'none' : 'block';
+  document.getElementById('adminDashboard').style.display = isAdminUnlocked ? 'block' : 'none';
+}
+
+// 캔버스 그리기
+const c = document.getElementById('poster'), x = c.getContext('2d');
+let color = '#e85d75', size = 12, erase = false, drawing = false, history = [];
+
+const palette = ['#e85d75','#f29c38','#f3d45b','#68ae7c','#4f9fc1','#7774bd','#b47bba','#493e39','#242424','#ffffff'];
+
+function template() {
+  x.fillStyle = '#fffaf0';
+  x.fillRect(0, 0, 720, 920);
+  x.strokeStyle = '#b88c45';
+  x.lineWidth = 9;
+  x.strokeRect(24, 24, 672, 872);
+  x.strokeStyle = '#d8c9a7';
+  x.lineWidth = 3;
+  x.strokeRect(43, 43, 634, 834);
+  [[65,65,1,1],[655,65,-1,1],[65,855,1,-1],[655,855,-1,-1]].forEach(([cx,cy,sx,sy]) => {
+    x.strokeStyle = '#b88c45';
+    x.lineWidth = 3;
+    x.beginPath();
+    x.moveTo(cx, cy + 24 * sy);
+    x.lineTo(cx, cy);
+    x.lineTo(cx + 24 * sx, cy);
+    x.stroke();
+  });
+}
+
+function saveHistory() {
+  if (history.length > 15) history.shift();
+  history.push(x.getImageData(0, 0, 720, 920));
+}
+
+template();
+saveHistory();
+
+const paletteEl = document.getElementById('colors');
+palette.forEach(v => {
+  const b = document.createElement('button');
+  b.className = 'swatch' + (v === color ? ' selected' : '');
+  b.style.background = v;
+  b.title = v;
+  b.onclick = () => {
+    color = v;
+    erase = false;
+    document.getElementById('pen').classList.add('active');
+    document.getElementById('eraser').classList.remove('active');
+    paletteEl.querySelectorAll('button').forEach(q => q.classList.remove('selected'));
+    b.classList.add('selected');
+  };
+  paletteEl.appendChild(b);
+});
+
+const brush = document.getElementById('brush');
+brush.oninput = () => {
+  size = +brush.value;
+  document.getElementById('brushVal').textContent = size;
+};
+
+function pos(e) {
+  const r = c.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * 720 / r.width, y: (e.clientY - r.top) * 920 / r.height };
+}
+
+c.onpointerdown = e => {
+  drawing = true;
+  c.setPointerCapture(e.pointerId);
+  const p = pos(e);
+  x.beginPath();
+  x.moveTo(p.x, p.y);
+  x.lineCap = 'round';
+  x.lineJoin = 'round';
+  x.strokeStyle = erase ? '#fffaf0' : color;
+  x.lineWidth = size;
+  x.lineTo(p.x + .1, p.y + .1);
+  x.stroke();
+};
+
+c.onpointermove = e => {
+  if (!drawing) return;
+  const p = pos(e);
+  x.strokeStyle = erase ? '#fffaf0' : color;
+  x.lineWidth = size;
+  x.lineTo(p.x, p.y);
+  x.stroke();
+};
+
+function endDraw() {
+  if (drawing) {
+    drawing = false;
+    saveHistory();
+  }
+}
+c.onpointerup = endDraw;
+c.onpointercancel = endDraw;
+
+document.getElementById('pen').onclick = () => {
+  erase = false;
+  document.getElementById('pen').classList.add('active');
+  document.getElementById('eraser').classList.remove('active');
+};
+
+document.getElementById('eraser').onclick = () => {
+  erase = true;
+  document.getElementById('eraser').classList.add('active');
+  document.getElementById('pen').classList.remove('active');
+};
+
+document.getElementById('undo').onclick = () => {
+  if (history.length > 1) {
+    history.pop();
+    x.putImageData(history[history.length - 1], 0, 0);
+  }
+};
+
+document.getElementById('reset').onclick = () => {
+  template();
+  saveHistory();
+  document.getElementById('message').textContent = '도안을 초기화했어요.';
+};
+
+document.getElementById('submit').onclick = async () => {
+  const nameInput = document.getElementById('submitterName');
+  const author = nameInput.value.trim();
+  if (!author) {
+    nameInput.focus();
+    document.getElementById('message').textContent = '제출자 이름은 필수 입력 항목입니다. 이름을 입력해주세요!';
+    return;
+  }
+
+  const id = 'art_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  const newItem = {
+    id,
+    seq: nextSeq++,
+    author,
+    src: c.toDataURL('image/png'),
+    status: 'pending',
+    createdAt: Date.now(),
+    publishedAt: null
+  };
+  document.getElementById('submit').disabled = true;
+  try {
+    await set(ref(db, `posters/${id}`), newItem);
+    nameInput.value = '';
+    document.getElementById('message').textContent = `${author}님의 포스터가 제출되었어요! 관리자 확인 후 전시장에 게시됩니다.`;
+  } catch (err) {
+    console.error(err);
+    document.getElementById('message').textContent = '제출 중 오류가 발생했습니다. 네트워크/DB 규칙을 확인해 주세요.';
+  } finally {
+    document.getElementById('submit').disabled = false;
+  }
+};
+
+// 확대 모달
+function openModal(item) {
+  syncModalContainerWithFullscreen();
+  document.getElementById('modalTitle').textContent = `작품 #${item.seq} · ${item.author}`;
+  document.getElementById('modalMeta').textContent =
+    `제출자: ${item.author} · 제출: ${formatTime(item.createdAt)}${item.publishedAt ? ' · 게시: ' + formatTime(item.publishedAt) : ''}`;
+  document.getElementById('modalImg').src = item.src;
+  document.getElementById('modalStatus').textContent = item.status === 'published' ? '상태: 전시장 게시 중' : '상태: 게시 대기 중';
+  modal.classList.add('open');
+}
+document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); };
+
+// 강물처럼 흘러가는 전시장 애니메이션 루프
+let riverNodes = [];
+let rafId = null;
+let lastFrameTime = 0;
+
+function rebuildRiverNodes(published) {
+  const box = document.getElementById('floating');
+  box.innerHTML = '';
+  riverNodes = [];
+
+  if (!published.length) return;
+
+  const stageEl = document.getElementById('stage');
+  const stageW = stageEl.clientWidth || 800;
+  const stageH = stageEl.clientHeight || 450;
+
+  published.forEach((it, i) => {
+    const el = document.createElement('div');
+    el.className = 'river-item';
+    el.title = '클릭하여 크게 보기';
+    const im = document.createElement('img');
+    im.src = it.src;
+    im.alt = '전시 포스터 그림';
+    el.append(im);
+    el.onclick = () => openModal(it);
+    box.append(el);
+
+    const cardW = el.offsetWidth || 132;
+    const cardH = el.offsetHeight || 175;
+    const laneCount = 3;
+    const laneIndex = i % laneCount;
+    const usableH = Math.max(cardH + 20, stageH - cardH - 24);
+    const baseY = 12 + (laneIndex + 0.5) * (usableH / laneCount) - cardH * 0.5;
+    const clampedY = Math.max(10, Math.min(stageH - cardH - 10, baseY));
+
+    const spanW = stageW + cardW + 80;
+    const xPos = -cardW - 40 + ((i * 210) % Math.max(spanW, 240));
+    const speed = 42 + (i % 4) * 11;
+
+    riverNodes.push({
+      el,
+      x: xPos,
+      baseY: clampedY,
+      speed,
+      bobAmp: 7 + (i % 3) * 3.5,
+      bobFreq: 1.4 + (i % 3) * 0.35,
+      tiltAmp: 3.5,
+      phase: i * 1.15
+    });
+  });
+}
+
+function stepRiver(now) {
+  if (!lastFrameTime) lastFrameTime = now;
+  const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+  lastFrameTime = now;
+
+  const stageEl = document.getElementById('stage');
+  if (stageEl && riverNodes.length) {
+    const stageW = stageEl.clientWidth || 800;
+    const t = now / 1000;
+
+    riverNodes.forEach(node => {
+      const cardW = node.el.offsetWidth || 132;
+      node.x += node.speed * dt;
+      if (node.x > stageW + 40) {
+        node.x = -cardW - 40;
+      }
+      const bobY = Math.sin(t * node.bobFreq + node.phase) * node.bobAmp;
+      const rot = Math.sin(t * 1.1 + node.phase) * node.tiltAmp;
+      node.el.style.transform = `translate3d(${node.x.toFixed(1)}px, ${(node.baseY + bobY).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+    });
+  }
+
+  rafId = requestAnimationFrame(stepRiver);
+}
+
+if (!rafId) {
+  rafId = requestAnimationFrame(stepRiver);
+}
+window.addEventListener('resize', () => {
+  const published = items.filter(it => it.status === 'published');
+  rebuildRiverNodes(published);
+});
+
+// 전시장 렌더링 (게시된 그림만, 텍스트 없이 그림만 표시)
+function renderGallery() {
+  const published = items.filter(it => it.status === 'published');
+  document.getElementById('count').textContent = '전시 작품 ' + published.length + '개';
+  document.getElementById('publishedCountText').textContent = published.length;
+  rebuildRiverNodes(published);
+}
+
+// 관리자 렌더링
+function renderAdmin() {
+  syncLockUI();
+  const pending = items.filter(it => it.status === 'pending');
+  const published = items.filter(it => it.status === 'published');
+
+  const validPendingIds = new Set(pending.map(p => p.id));
+  selectedPendingIds = new Set([...selectedPendingIds].filter(id => validPendingIds.has(id)));
+
+  document.getElementById('pendingCountText').textContent = pending.length;
+
+  const pendingContainer = document.getElementById('pendingList');
+  pendingContainer.innerHTML = '';
+  if (pending.length === 0) {
+    pendingContainer.innerHTML = '<div class="empty-box">현재 게시를 기다리는 그림이 없습니다.</div>';
+  } else {
+    const grid = document.createElement('div');
+    grid.className = 'art-grid';
+    pending.forEach(it => {
+      const checked = selectedPendingIds.has(it.id);
+      const card = document.createElement('div');
+      card.className = 'art-card' + (checked ? ' selected' : '');
+
+      const top = document.createElement('div');
+      top.className = 'art-top';
+      const chkLabel = document.createElement('label');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = checked;
+      chk.onchange = () => {
+        if (chk.checked) selectedPendingIds.add(it.id);
+        else selectedPendingIds.delete(it.id);
+        renderAdmin();
+      };
+      chkLabel.append(chk, `#${it.seq} 선택`);
+
+      const pill = document.createElement('span');
+      pill.className = 'status-pill pending';
+      pill.textContent = '대기 중';
+      top.append(chkLabel, pill);
+
+      const img = document.createElement('img');
+      img.src = it.src;
+      img.alt = `대기 포스터 #${it.seq}`;
+      img.title = '클릭하여 크게 보기';
+      img.onclick = () => openModal(it);
+
+      const authorEl = document.createElement('div');
+      authorEl.className = 'author-name';
+      authorEl.textContent = `제출자: ${it.author}`;
+
+      const meta = document.createElement('div');
+      meta.className = 'hint';
+      meta.style.fontSize = '11px';
+      meta.textContent = `제출 ${formatTime(it.createdAt)}`;
+
+      const btns = document.createElement('div');
+      btns.className = 'art-btns';
+      const pubBtn = document.createElement('button');
+      pubBtn.className = 'btn-ok';
+      pubBtn.textContent = '게시';
+      pubBtn.onclick = () => publishByIds([it.id]);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn-danger';
+      delBtn.textContent = '삭제';
+      delBtn.onclick = () => deleteByIds([it.id]);
+
+      btns.append(pubBtn, delBtn);
+      card.append(top, img, authorEl, meta, btns);
+      grid.append(card);
+    });
+    pendingContainer.append(grid);
+  }
+
+  const pubContainer = document.getElementById('publishedList');
+  pubContainer.innerHTML = '';
+  if (published.length === 0) {
+    pubContainer.innerHTML = '<div class="empty-box">아직 게시된 그림이 없습니다. 위 대기 목록에서 그림을 선택해 게시해 보세요.</div>';
+  } else {
+    const grid = document.createElement('div');
+    grid.className = 'art-grid';
+    published.forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'art-card published';
+
+      const top = document.createElement('div');
+      top.className = 'art-top';
+      const title = document.createElement('strong');
+      title.style.color = '#26344a';
+      title.textContent = `작품 #${it.seq}`;
+      const pill = document.createElement('span');
+      pill.className = 'status-pill live';
+      pill.textContent = '게시 중';
+      top.append(title, pill);
+
+      const img = document.createElement('img');
+      img.src = it.src;
+      img.alt = `게시된 포스터 #${it.seq}`;
+      img.title = '클릭하여 크게 보기';
+      img.onclick = () => openModal(it);
+
+      const authorEl = document.createElement('div');
+      authorEl.className = 'author-name';
+      authorEl.textContent = `제출자: ${it.author}`;
+
+      const meta = document.createElement('div');
+      meta.className = 'hint';
+      meta.style.fontSize = '11px';
+      meta.textContent = `게시 ${formatTime(it.publishedAt)}`;
+
+      const btns = document.createElement('div');
+      btns.className = 'art-btns';
+      const unpubBtn = document.createElement('button');
+      unpubBtn.className = 'btn-warn';
+      unpubBtn.textContent = '내리기';
+      unpubBtn.onclick = () => unpublishByIds([it.id]);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn-danger';
+      delBtn.textContent = '삭제';
+      delBtn.onclick = () => deleteByIds([it.id]);
+
+      btns.append(unpubBtn, delBtn);
+      card.append(top, img, authorEl, meta, btns);
+      grid.append(card);
+    });
+    pubContainer.append(grid);
+  }
+}
+
+async function publishByIds(ids) {
+  if (!ids.length || !isAdminUnlocked) return;
+  const now = Date.now();
+  for (const id of ids) {
+    selectedPendingIds.delete(id);
+    await update(ref(db, `posters/${id}`), { status: 'published', publishedAt: now });
+  }
+}
+
+async function unpublishByIds(ids) {
+  if (!ids.length || !isAdminUnlocked) return;
+  for (const id of ids) {
+    await update(ref(db, `posters/${id}`), { status: 'pending', publishedAt: null });
+  }
+}
+
+async function deleteByIds(ids) {
+  if (!ids.length || !isAdminUnlocked) return;
+  for (const id of ids) {
+    selectedPendingIds.delete(id);
+    await remove(ref(db, `posters/${id}`));
+  }
+}
+
+document.getElementById('pinForm').onsubmit = e => {
+  e.preventDefault();
+  const entered = document.getElementById('pinInput').value;
+  if (entered === getAdminPin()) {
+    isAdminUnlocked = true;
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinMessage').textContent = '';
+    renderAdmin();
+  } else {
+    document.getElementById('pinMessage').textContent = '접속 코드가 일치하지 않습니다.';
+  }
+};
+
+document.getElementById('lockAdminBtn').onclick = () => {
+  isAdminUnlocked = false;
+  document.getElementById('pinChangeMsg').textContent = '';
+  renderAdmin();
+};
+
+document.getElementById('savePinBtn').onclick = () => {
+  const nextPin = document.getElementById('newPinInput').value.trim();
+  if (nextPin.length < 4) {
+    document.getElementById('pinChangeMsg').textContent = '4자 이상 입력하세요.';
+    return;
+  }
+  setAdminPin(nextPin);
+  document.getElementById('newPinInput').value = '';
+  document.getElementById('pinChangeMsg').textContent = '새 접속 코드가 저장되었습니다.';
+};
+
+document.getElementById('selectAllPending').onclick = () => {
+  items.filter(it => it.status === 'pending').forEach(it => selectedPendingIds.add(it.id));
+  renderAdmin();
+};
+
+document.getElementById('clearSelectPending').onclick = () => {
+  selectedPendingIds.clear();
+  renderAdmin();
+};
+
+document.getElementById('publishSelected').onclick = () => publishByIds([...selectedPendingIds]);
+document.getElementById('deleteSelectedPending').onclick = () => deleteByIds([...selectedPendingIds]);
+document.getElementById('unpublishAll').onclick = () => {
+  const pubIds = items.filter(it => it.status === 'published').map(it => it.id);
+  unpublishByIds(pubIds);
+};
+
+onValue(postersRef, snap => {
+  const val = snap.val() || {};
+  items = Object.values(val).sort((a, b) => (a.seq || 0) - (b.seq || 0));
+  recomputeNextSeq();
+  const pill = document.getElementById('syncStatus');
+  pill.textContent = 'Firebase Realtime DB 연결됨';
+  pill.classList.remove('err');
+  renderGallery();
+  renderAdmin();
+}, err => {
+  console.error(err);
+  const pill = document.getElementById('syncStatus');
+  pill.textContent = '연결 오류 (규칙/네트워크 확인)';
+  pill.classList.add('err');
+});
+</script>
+</body>
+</html>
